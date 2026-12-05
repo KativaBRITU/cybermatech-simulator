@@ -1322,330 +1322,345 @@ const TIER_A_QUESTIONS = {
   )
 ],
     18: [
-  q(
-    'An incident responder analyzing a compromised corporate server notices a hidden web shell embedded within the public-facing application directory. What is the most defensible immediate containment action?',
-    [
-      'Delete the single web shell file directly via SSH and leave the web server running in production to maintain business uptime',
-      'Modify the file permissions of the web shell to read-only so that external threat actors can no longer execute arbitrary commands',
-      'Isolate the compromised host from the network, preserve full forensic artifacts, and restore from a verified clean baseline backup',
-      'Block the specific attacker IP address at the perimeter firewall while keeping the compromised application server fully active online'
-    ],
-    2,
-    'Isolating the host, capturing forensic data, and restoring from a clean baseline is the only reliable way to handle web shell compromises.',
-    'incident_response',
-    45,
     {
-      distractor_rationale: [
-        'WRONG - deleting a single web shell leaves underlying system compromises or alternative backdoors unaddressed.',
-        'WRONG - setting files to read-only prevents modification but does not remove existing malicious code execution capabilities.',
-        'CORRECT - full host isolation and clean restoration eliminates persistent backdoors and preserves forensic evidence.',
-        'WRONG - blocking an attacker IP leaves the already deployed web shell accessible to secondary threat actor entry points.'
+      "question": "An incident responder analyzing a compromised corporate server notices a hidden web shell embedded within the public-facing application directory. What is the most defensible immediate containment action?",
+      "options": [
+        "Isolate the compromised host from the network, preserve full forensic artifacts, and restore from a verified clean baseline backup",
+        "Delete the single web shell file directly via SSH and leave the web server running in production to maintain business uptime",
+        "Modify the file permissions of the web shell to read-only so that external threat actors can no longer execute arbitrary commands",
+        "Block the specific attacker IP address at the perimeter firewall while keeping the compromised application server fully active online"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1505.003',
-      rotation_bucket: 'incident_response',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'A security analyst reviewing endpoint telemetry detects an unexpected outbound connection on TCP port 4443 to an unknown external IP address originating from a finance workstation. What is the most appropriate initial investigation step?',
-    [
-      'Query the endpoint management inventory system to determine the exact hardware asset procurement date',
-      'Terminate the active process ID associated with the network socket and inspect associated process creation command lines',
-      'Reboot the enterprise core perimeter firewall to flush all active connection tables and routing caches',
-      'Disable the user account associated with the finance workstation across the Active Directory domain controller'
-    ],
-    1,
-    'Terminating the suspicious process and checking command lines identifies the executing binary and prevents data staging.',
-    'investigation',
-    45,
+      "correct": 0,
+      "explanation": "Isolating the host, capturing forensic data, and restoring from a clean baseline is the only reliable way to handle web shell compromises.",
+      "topic": "incident_response",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - deleting a single web shell leaves underlying system compromises or alternative backdoors unaddressed.",
+        "WRONG - setting files to read-only prevents modification but does not remove existing malicious code execution capabilities.",
+        "CORRECT - full host isolation and clean restoration eliminates persistent backdoors and preserves forensic evidence.",
+        "WRONG - blocking an attacker IP leaves the already deployed web shell accessible to secondary threat actor entry points."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1505.003",
+      "rotation_bucket": "incident_response",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - hardware procurement dates are irrelevant to active network security investigations.',
-        'CORRECT - inspecting process creation command lines and terminating the offending process identifies the threat source.',
-        'WRONG - rebooting core firewalls disrupts all enterprise network traffic without resolving endpoint infection.',
-        'WRONG - disabling the user account halts business operations without confirming whether the process was user-driven or malware.'
+      "question": "A security analyst reviewing endpoint telemetry detects an unexpected outbound connection on TCP port 4443 to an unknown external IP address originating from a finance workstation. What is the most appropriate initial investigation step?",
+      "options": [
+        "Query the endpoint management inventory system to determine the exact hardware asset procurement date",
+        "Terminate the active process ID associated with the network socket and inspect associated process creation command lines",
+        "Reboot the enterprise core perimeter firewall to flush all active connection tables and routing caches",
+        "Disable the user account associated with the finance workstation across the Active Directory domain controller"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1071',
-      rotation_bucket: 'investigation',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'An enterprise security team discovers that an attacker exfiltrated sensitive database records by tunneling traffic through DNS query requests. Which defensive control mitigates this technique most effectively?',
-    [
-      'Installing standard commercial antivirus software with signature databases updated once every calendar quarter',
-      'Deploying an internal recursive DNS forwarding architecture that inspects and restricts abnormal query volume and length',
-      'Enabling basic HTTP web browsing proxies for all employee internet connections across enterprise subnets',
-      'Configuring dynamic host configuration protocol scopes to rotate client IP lease addresses every 24 hours'
-    ],
-    1,
-    'Monitoring and restricting DNS query patterns, lengths, and volumes disrupts DNS tunneling communication channels.',
-    'network_security',
-    45,
+      "correct": 1,
+      "explanation": "Terminating the suspicious process and checking command lines identifies the executing binary and prevents data staging.",
+      "topic": "investigation",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - hardware procurement dates are irrelevant to active network security investigations.",
+        "CORRECT - inspecting process creation command lines and terminating the offending process identifies the threat source.",
+        "WRONG - rebooting core firewalls disrupts all enterprise network traffic without resolving endpoint infection.",
+        "WRONG - disabling the user account halts business operations without confirming whether the process was user-driven or malware."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1071",
+      "rotation_bucket": "investigation",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - quarterly antivirus updates do not detect or block protocol-based DNS tunneling techniques.',
-        'CORRECT - internal recursive DNS filtering and rate-limiting abnormal query volumes directly disrupts DNS tunneling.',
-        'WRONG - HTTP web browsing proxies manage standard web traffic rather than custom DNS query protocols.',
-        'WRONG - daily DHCP lease rotation changes IP addresses but does not inspect or restrict DNS traffic.'
+      "question": "An enterprise security team discovers that an attacker exfiltrated sensitive database records by tunneling traffic through DNS query requests. Which defensive control mitigates this technique most effectively?",
+      "options": [
+        "Installing standard commercial antivirus software with signature databases updated once every calendar quarter",
+        "Enabling basic HTTP web browsing proxies for all employee internet connections across enterprise subnets",
+        "Deploying an internal recursive DNS forwarding architecture that inspects and restricts abnormal query volume and length",
+        "Configuring dynamic host configuration protocol scopes to rotate client IP lease addresses every 24 hours"
       ],
-      cognitive_level: 4,
-      difficulty: 4,
-      coverage_tag: 'T1071.004',
-      rotation_bucket: 'network_security',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'A financial institution wants to verify whether its security operations center can detect a simulated credential dumping attack against LSASS memory. Which testing methodology is most appropriate?',
-    [
-      'Performing a paper-based administrative walkthrough of physical server room badge access policies',
-      'Reviewing automated vulnerability scanner compliance PDF reports generated once every calendar year',
-      'Conducting an employee survey regarding password complexity preferences and corporate policy awareness',
-      'Executing a controlled adversarial simulation using native tools like Mimikatz during an authorized red team engagement'
-    ],
-    3,
-    'Adversarial simulation using actual post-exploitation tools tests whether EDR and SIEM rules successfully detect LSASS dumping.',
-    'testing',
-    45,
+      "correct": 2,
+      "explanation": "Monitoring and restricting DNS query patterns, lengths, and volumes disrupts DNS tunneling communication channels.",
+      "topic": "network_security",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - quarterly antivirus updates do not detect or block protocol-based DNS tunneling techniques.",
+        "CORRECT - internal recursive DNS filtering and rate-limiting abnormal query volumes directly disrupts DNS tunneling.",
+        "WRONG - HTTP web browsing proxies manage standard web traffic rather than custom DNS query protocols.",
+        "WRONG - daily DHCP lease rotation changes IP addresses but does not inspect or restrict DNS traffic."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 4,
+      "coverage_tag": "T1071.004",
+      "rotation_bucket": "network_security",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - paper-based badge walkthroughs verify physical security rather than endpoint memory protection controls.',
-        'WRONG - annual vulnerability scanner reports test software patching rather than active behavioral detection.',
-        'WRONG - employee password surveys measure user awareness rather than technical security monitoring efficacy.',
-        'CORRECT - controlled adversarial simulation tests actual detection and alerting capabilities against real memory dumping TTPs.'
+      "question": "A financial institution wants to verify whether its security operations center can detect a simulated credential dumping attack against LSASS memory. Which testing methodology is most appropriate?",
+      "options": [
+        "Performing a paper-based administrative walkthrough of physical server room badge access policies",
+        "Reviewing automated vulnerability scanner compliance PDF reports generated once every calendar year",
+        "Conducting an employee survey regarding password complexity preferences and corporate policy awareness",
+        "Executing a controlled adversarial simulation using native tools like Mimikatz during an authorized red team engagement"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1003.001',
-      rotation_bucket: 'testing',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'An administrator reviewing cloud tenant access logs notices a newly created API access key assigned full global administrative permissions, generated outside normal operational windows. What is the immediate priority?',
-    [
-      'Submit a formal IT service desk ticket requesting an administrative review meeting during the next scheduled quarter',
-      'Delete the primary enterprise cloud storage bucket to prevent potential unauthorized data viewing by the key holder',
-      'Revoke the unauthorized API key immediately, review cloud audit logs for recent activity, and rotate master credentials',
-      'Disable multi-factor authentication requirements globally across the cloud tenant to simplify emergency access recovery'
-    ],
-    2,
-    'Revoking unauthorized credentials and reviewing audit trails stops potential cloud persistence and data exfiltration immediately.',
-    'cloud_security',
-    45,
+      "correct": 3,
+      "explanation": "Adversarial simulation using actual post-exploitation tools tests whether EDR and SIEM rules successfully detect LSASS dumping.",
+      "topic": "testing",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - paper-based badge walkthroughs verify physical security rather than endpoint memory protection controls.",
+        "WRONG - annual vulnerability scanner reports test software patching rather than active behavioral detection.",
+        "WRONG - employee password surveys measure user awareness rather than technical security monitoring efficacy.",
+        "CORRECT - controlled adversarial simulation tests actual detection and alerting capabilities against real memory dumping TTPs."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1003.001",
+      "rotation_bucket": "testing",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - scheduling a quarterly ticket delays response and leaves unauthorized administrative keys active for months.',
-        'WRONG - deleting storage buckets destroys business data rather than addressing the unauthorized API credential.',
-        'CORRECT - revoking unauthorized API keys, auditing logs, and rotating credentials halts potential cloud compromise instantly.',
-        'WRONG - disabling MFA globally drastically weakens security posture during an active cloud security incident.'
+      "question": "An administrator reviewing cloud tenant access logs notices a newly created API access key assigned full global administrative permissions, generated outside normal operational windows. What is the immediate priority?",
+      "options": [
+        "Submit a formal IT service desk ticket requesting an administrative review meeting during the next scheduled quarter",
+        "Revoke the unauthorized API key immediately, review cloud audit logs for recent activity, and rotate master credentials",
+        "Delete the primary enterprise cloud storage bucket to prevent potential unauthorized data viewing by the key holder",
+        "Disable multi-factor authentication requirements globally across the cloud tenant to simplify emergency access recovery"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1098',
-      rotation_bucket: 'cloud_security',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'A security architect is designing an enterprise identity management strategy to protect against pass-the-hash and credential theft attacks on Windows domains. Which combination of controls is mandatory?',
-    [
-      'Mandating that all standard domain users update their account passwords every thirty days without exception',
-      'Disabling Kerberos authentication across all network domains and relying exclusively on legacy NTLM protocols',
-      'Enforcing tiered administrative models and enabling Credential Guard to isolate sensitive credentials in memory',
-      'Deploying commercial email gateway spam filtering software to block inbound phishing attachments at the perimeter'
-    ],
-    2,
-    'Tiered admin models and Credential Guard prevent administrative credentials from being cached in LSASS where hashes can be stolen.',
-    'identity_hardening',
-    45,
+      "correct": 1,
+      "explanation": "Revoking unauthorized credentials and reviewing audit trails stops potential cloud persistence and data exfiltration immediately.",
+      "topic": "cloud_security",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - scheduling a quarterly ticket delays response and leaves unauthorized administrative keys active for months.",
+        "WRONG - deleting storage buckets destroys business data rather than addressing the unauthorized API credential.",
+        "CORRECT - revoking unauthorized API keys, auditing logs, and rotating credentials halts potential cloud compromise instantly.",
+        "WRONG - disabling MFA globally drastically weakens security posture during an active cloud security incident."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1098",
+      "rotation_bucket": "cloud_security",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - forced monthly password changes for standard users do not prevent administrative hash theft or pass-the-hash.',
-        'WRONG - disabling Kerberos in favor of NTLM is a critical security downgrade that increases exposure to hash attacks.',
-        'CORRECT - tiered administrative models and Credential Guard prevent administrative hash extraction from LSASS memory.',
-        'WRONG - email gateway spam filtering blocks inbound email threats rather than protecting domain credential memory.'
+      "question": "A security architect is designing an enterprise identity management strategy to protect against pass-the-hash and credential theft attacks on Windows domains. Which combination of controls is mandatory?",
+      "options": [
+        "Mandating that all standard domain users update their account passwords every thirty days without exception",
+        "Disabling Kerberos authentication across all network domains and relying exclusively on legacy NTLM protocols",
+        "Enforcing tiered administrative models and enabling Credential Guard to isolate sensitive credentials in memory",
+        "Deploying commercial email gateway spam filtering software to block inbound phishing attachments at the perimeter"
       ],
-      cognitive_level: 5,
-      difficulty: 4,
-      coverage_tag: 'T1550.002',
-      rotation_bucket: 'identity_hardening',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'An incident response team recovering from a complex intrusion wants to ensure that all introduced persistence mechanisms are eradicated. What is the most robust validation procedure?',
-    [
-      'Confirming that all office printer hardware devices are powered on and connected to local network switches',
-      'Performing a comprehensive forensic review of scheduled tasks, registry run keys, services, and authorized user accounts',
-      'Checking that the enterprise website loads successfully for external customers browsing from public networks',
-      'Verifying that the monthly electricity bill for the server data center facility matches historical averages'
-    ],
-    1,
-    'Thoroughly auditing all common persistence vectors (tasks, registry keys, services, accounts) ensures complete threat eradication.',
-    'incident_response',
-    45,
+      "correct": 2,
+      "explanation": "Tiered admin models and Credential Guard prevent administrative credentials from being cached in LSASS where hashes can be stolen.",
+      "topic": "identity_hardening",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - forced monthly password changes for standard users do not prevent administrative hash theft or pass-the-hash.",
+        "WRONG - disabling Kerberos in favor of NTLM is a critical security downgrade that increases exposure to hash attacks.",
+        "CORRECT - tiered administrative models and Credential Guard prevent administrative hash extraction from LSASS memory.",
+        "WRONG - email gateway spam filtering blocks inbound email threats rather than protecting domain credential memory."
+      ],
+      "cognitive_level": 5,
+      "difficulty": 4,
+      "coverage_tag": "T1550.002",
+      "rotation_bucket": "identity_hardening",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - printer connectivity checks ensure peripheral operations rather than validating host-level security hygiene.',
-        'CORRECT - comprehensive forensic review of persistence locations ensures no hidden backdoors remain in the environment.',
-        'WRONG - public web page loading verifies basic web service availability rather than system-level persistence removal.',
-        'WRONG - electricity billing reviews monitor facility utility costs rather than enterprise server security state.'
+      "question": "An incident response team recovering from a complex intrusion wants to ensure that all introduced persistence mechanisms are eradicated. What is the most robust validation procedure?",
+      "options": [
+        "Confirming that all office printer hardware devices are powered on and connected to local network switches",
+        "Checking that the enterprise website loads successfully for external customers browsing from public networks",
+        "Verifying that the monthly electricity bill for the server data center facility matches historical averages",
+        "Performing a comprehensive forensic review of scheduled tasks, registry run keys, services, and authorized user accounts"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1547',
-      rotation_bucket: 'incident_response',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'A security operations analyst notices an unusual spike in failed login attempts followed by a single successful authentication from an administrative account outside normal business hours. What should the analyst do first?',
-    [
-      'Assume the login was a legitimate administrative system maintenance task and close the SIEM alert ticket immediately',
-      'Isolate the administrative account and associated endpoints, then verify the activity directly with the account owner',
-      'Send an unencrypted broadcast email to all enterprise employees disclosing the exact administrative credentials involved',
-      'Reboot all corporate domain controllers simultaneously without checking event logs to disrupt potential active sessions'
-    ],
-    1,
-    'Brute-force followed by success indicates potential account takeover; immediate isolation and verification are essential.',
-    'triage',
-    45,
+      "correct": 3,
+      "explanation": "Thoroughly auditing all common persistence vectors (tasks, registry keys, services, accounts) ensures complete threat eradication.",
+      "topic": "incident_response",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - printer connectivity checks ensure peripheral operations rather than validating host-level security hygiene.",
+        "CORRECT - comprehensive forensic review of persistence locations ensures no hidden backdoors remain in the environment.",
+        "WRONG - public web page loading verifies basic web service availability rather than system-level persistence removal.",
+        "WRONG - electricity billing reviews monitor facility utility costs rather than enterprise server security state."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1547",
+      "rotation_bucket": "incident_response",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - closing security alerts without verification leaves active compromise indicators uninvestigated.',
-        'CORRECT - isolating accounts and verifying activity with the owner is the standard triage response to potential compromise.',
-        'WRONG - broadcasting unencrypted credentials via email creates a catastrophic secondary security exposure.',
-        'WRONG - rebooting all domain controllers without log analysis disrupts operations and destroys volatile forensic data.'
+      "question": "A security operations analyst notices an unusual spike in failed login attempts followed by a single successful authentication from an administrative account outside normal business hours. What should the analyst do first?",
+      "options": [
+        "Isolate the administrative account and associated endpoints, then verify the activity directly with the account owner",
+        "Assume the login was a legitimate administrative system maintenance task and close the SIEM alert ticket immediately",
+        "Send an unencrypted broadcast email to all enterprise employees disclosing the exact administrative credentials involved",
+        "Reboot all corporate domain controllers simultaneously without checking event logs to disrupt potential active sessions"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1110',
-      rotation_bucket: 'triage',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'An organization is updating its enterprise vulnerability management program. Which metric provides the most meaningful evaluation of remediation performance over time?',
-    [
-      'Total financial expenditure allocated toward third-party penetration testing consultant retainers',
-      'Aggregate gigabytes of raw log data ingested daily by the centralized SIEM analytics platform',
-      'Mean Time to Remediate (MTTR) critical and high-severity vulnerabilities across production asset groups',
-      'Total count of general support tickets submitted by internal employees to the IT helpdesk'
-    ],
-    2,
-    'Mean Time to Remediate (MTTR) measures how efficiently security and IT teams patch identified vulnerabilities.',
-    'metrics',
-    45,
+      "correct": 0,
+      "explanation": "Brute-force followed by success indicates potential account takeover; immediate isolation and verification are essential.",
+      "topic": "triage",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - closing security alerts without verification leaves active compromise indicators uninvestigated.",
+        "CORRECT - isolating accounts and verifying activity with the owner is the standard triage response to potential compromise.",
+        "WRONG - broadcasting unencrypted credentials via email creates a catastrophic secondary security exposure.",
+        "WRONG - rebooting all domain controllers without log analysis disrupts operations and destroys volatile forensic data."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1110",
+      "rotation_bucket": "triage",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - penetration testing retainer expenditures measure budgeting scale rather than vulnerability patch velocity.',
-        'WRONG - raw log ingestion volume measures data collection scale rather than vulnerability remediation speed.',
-        'CORRECT - MTTR tracks the speed and efficiency with which vulnerability remediation is executed across assets.',
-        'WRONG - helpdesk support ticket counts measure general IT assistance volume rather than security patching.'
+      "question": "An organization is updating its enterprise vulnerability management program. Which metric provides the most meaningful evaluation of remediation performance over time?",
+      "options": [
+        "Total financial expenditure allocated toward third-party penetration testing consultant retainers",
+        "Aggregate gigabytes of raw log data ingested daily by the centralized SIEM analytics platform",
+        "Mean Time to Remediate (MTTR) critical and high-severity vulnerabilities across production asset groups",
+        "Total count of general support tickets submitted by internal employees to the IT helpdesk"
       ],
-      cognitive_level: 3,
-      difficulty: 3,
-      coverage_tag: 'M1047',
-      rotation_bucket: 'metrics',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'Following a successful phishing attack that compromised employee credentials, executive leadership asks how to prevent similar recurrences. What is the most effective strategic control?',
-    [
-      'Transitioning the entire enterprise authentication model from passwords to phishing-resistant FIDO2 hardware tokens',
-      'Requiring employees to print out and physically sign a paper pledge agreeing never to click suspicious links',
-      'Disabling external email communication entirely and restricting all messaging exclusively to internal memos',
-      'Increasing the minimum required enterprise password length from eight characters up to nine characters'
-    ],
-    0,
-    'Phishing-resistant FIDO2 hardware tokens render credential harvesting and credential-stealing phishing pages ineffective.',
-    'identity_hardening',
-    45,
+      "correct": 2,
+      "explanation": "Mean Time to Remediate (MTTR) measures how efficiently security and IT teams patch identified vulnerabilities.",
+      "topic": "metrics",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - penetration testing retainer expenditures measure budgeting scale rather than vulnerability patch velocity.",
+        "WRONG - raw log ingestion volume measures data collection scale rather than vulnerability remediation speed.",
+        "CORRECT - MTTR tracks the speed and efficiency with which vulnerability remediation is executed across assets.",
+        "WRONG - helpdesk support ticket counts measure general IT assistance volume rather than security patching."
+      ],
+      "cognitive_level": 3,
+      "difficulty": 3,
+      "coverage_tag": "M1047",
+      "rotation_bucket": "metrics",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'CORRECT - FIDO2 hardware tokens provide phishing-resistant authentication that cannot be bypassed via credential harvest pages.',
-        'WRONG - paper pledges rely on administrative policy compliance rather than technical cryptographic controls.',
-        'WRONG - disabling external email communication paralyzes external business operations and client interactions.',
-        'WRONG - increasing password length by a single character fails to protect against modern phishing-based interception.'
+      "question": "Following a successful phishing attack that compromised employee credentials, executive leadership asks how to prevent similar recurrences. What is the most effective strategic control?",
+      "options": [
+        "Requiring employees to print out and physically sign a paper pledge agreeing never to click suspicious links",
+        "Disabling external email communication entirely and restricting all messaging exclusively to internal memos",
+        "Increasing the minimum required enterprise password length from eight characters up to nine characters",
+        "Transitioning the entire enterprise authentication model from passwords to phishing-resistant FIDO2 hardware tokens"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'T1566',
-      rotation_bucket: 'identity_hardening',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'A security engineer is configuring network segmentation for an industrial control network. Which principle should guide the architecture between IT and OT environments?',
-    [
-      'Connecting all enterprise workstations directly to industrial control switches to maximize network speed and throughput',
-      'Removing all perimeter firewalls between IT and OT to eliminate network latency and simplify management overhead',
-      'Relying entirely on employee verbal security assurances rather than technical firewall packet filtering rules',
-      'Implementing strict unidirectional or firewall-enforced gateway controls to isolate operational networks from corporate IT'
-    ],
-    3,
-    'Isolating OT networks from IT via strict firewall gateways prevents corporate compromises from spilling into critical industrial systems.',
-    'architecture',
-    45,
+      "correct": 3,
+      "explanation": "Phishing-resistant FIDO2 hardware tokens render credential harvesting and credential-stealing phishing pages ineffective.",
+      "topic": "identity_hardening",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "CORRECT - FIDO2 hardware tokens provide phishing-resistant authentication that cannot be bypassed via credential harvest pages.",
+        "WRONG - paper pledges rely on administrative policy compliance rather than technical cryptographic controls.",
+        "WRONG - disabling external email communication paralyzes external business operations and client interactions.",
+        "WRONG - increasing password length by a single character fails to protect against modern phishing-based interception."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "T1566",
+      "rotation_bucket": "identity_hardening",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - connecting IT workstations to OT switches exposes critical industrial control systems to general malware spread.',
-        'WRONG - removing perimeter firewalls between IT and OT creates catastrophic security exposure across critical infrastructure.',
-        'WRONG - relying on verbal assurances rather than technical packet filters violates foundational security architecture.',
-        'CORRECT - strict firewall gateway isolation protects industrial control systems from IT network compromise vectors.'
+      "question": "A security engineer is configuring network segmentation for an industrial control network. Which principle should guide the architecture between IT and OT environments?",
+      "options": [
+        "Implementing strict unidirectional or firewall-enforced gateway controls to isolate operational networks from corporate IT",
+        "Connecting all enterprise workstations directly to industrial control switches to maximize network speed and throughput",
+        "Removing all perimeter firewalls between IT and OT to eliminate network latency and simplify management overhead",
+        "Relying entirely on employee verbal security assurances rather than technical firewall packet filtering rules"
       ],
-      cognitive_level: 4,
-      difficulty: 3,
-      coverage_tag: 'M1030',
-      rotation_bucket: 'architecture',
-      last_validated: '2026-11-19'
-    }
-  ),
-
-  q(
-    'An enterprise incident response plan requires a post-incident review meeting following any Severity-1 security event. What is the primary governance outcome expected from this session?',
-    [
-      'Determining which specific technical staff members should receive formal written employment termination notices',
-      'Drafting misleading public press statements designed to minimize regulatory scrutiny and conceal breach scope',
-      'Permanently disabling all centralized security monitoring and audit logging tools to reduce operational costs',
-      'Producing a prioritized corrective action list with assigned owners to close root-cause security gaps permanently'
-    ],
-    3,
-    'Post-incident reviews must yield actionable, assigned corrective actions to fix root causes and prevent recurrence.',
-    'governance',
-    45,
+      "correct": 0,
+      "explanation": "Isolating OT networks from IT via strict firewall gateways prevents corporate compromises from spilling into critical industrial systems.",
+      "topic": "architecture",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - connecting IT workstations to OT switches exposes critical industrial control systems to general malware spread.",
+        "WRONG - removing perimeter firewalls between IT and OT creates catastrophic security exposure across critical infrastructure.",
+        "WRONG - relying on verbal assurances rather than technical packet filters violates foundational security architecture.",
+        "CORRECT - strict firewall gateway isolation protects industrial control systems from IT network compromise vectors."
+      ],
+      "cognitive_level": 4,
+      "difficulty": 3,
+      "coverage_tag": "M1030",
+      "rotation_bucket": "architecture",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
     {
-      distractor_rationale: [
-        'WRONG - focusing meetings on staff termination fosters a toxic culture and discourages transparent incident reporting.',
-        'WRONG - drafting misleading statements to conceal breach scope violates regulatory compliance and corporate ethics.',
-        'WRONG - disabling security monitoring tools blinds the organization and guarantees future catastrophic failures.',
-        'CORRECT - prioritized corrective actions with assigned owners ensure root-cause vulnerabilities are permanently fixed.'
+      "question": "An enterprise incident response plan requires a post-incident review meeting following any Severity-1 security event. What is the primary governance outcome expected from this session?",
+      "options": [
+        "Determining which specific technical staff members should receive formal written employment termination notices",
+        "Producing a prioritized corrective action list with assigned owners to close root-cause security gaps permanently",
+        "Drafting misleading public press statements designed to minimize regulatory scrutiny and conceal breach scope",
+        "Permanently disabling all centralized security monitoring and audit logging tools to reduce operational costs"
       ],
-      cognitive_level: 3,
-      difficulty: 2,
-      coverage_tag: 'M1016',
-      rotation_bucket: 'governance',
-      last_validated: '2026-11-19'
+      "correct": 1,
+      "explanation": "Post-incident reviews must yield actionable, assigned corrective actions to fix root causes and prevent recurrence.",
+      "topic": "governance",
+      "time_expected": 45,
+      "distractor_rationale": [
+        "WRONG - focusing meetings on staff termination fosters a toxic culture and discourages transparent incident reporting.",
+        "WRONG - drafting misleading statements to conceal breach scope violates regulatory compliance and corporate ethics.",
+        "WRONG - disabling security monitoring tools blinds the organization and guarantees future catastrophic failures.",
+        "CORRECT - prioritized corrective actions with assigned owners ensure root-cause vulnerabilities are permanently fixed."
+      ],
+      "cognitive_level": 3,
+      "difficulty": 2,
+      "coverage_tag": "M1016",
+      "rotation_bucket": "governance",
+      "last_validated": "2026-11-19",
+      "retired": false,
+      "supersedes": null
+    },
+    {
+      "question": "A SOC analyst is triaging a high-volume alert queue. An AI co-pilot flags a suspicious executable as 'Benign - 98% confidence'. However, the file has a high-entropy section and a known packer signature. The analyst has a 4-minute SLA before the ticket breaches. What is the most defensible action?",
+      "options": [
+        "Override the AI's benign verdict. Isolate the endpoint, extract the file hash, and run it against threat intelligence to verify the packer and entropy indicators.",
+        "Close the ticket as benign. The AI model is trained on millions of samples and a 98% confidence score is statistically safer than a rushed human guess.",
+        "Escalate the ticket to Tier 2 for manual review without investigating, citing the AI's confidence score as the reason for the escalation.",
+        "Approve the AI's verdict but add a note to the ticket to review the endpoint during the next quarterly security audit."
+      ],
+      "correct": 0,
+      "explanation": "AI co-pilots are assistants, not authorities. High entropy and a known packer override a statistical 'confidence' score. The analyst must verify the AI's conclusion using independent threat intelligence.",
+      "bucket": "soc_workflow",
+      "time_estimate": 45,
+      "meta": {
+        "distractor_rationale": [
+          "WRONG - AI models can be poisoned or fooled by novel packers; 98% confidence on a malicious file is exactly how breaches slip through.",
+          "WRONG - escalating based purely on AI confidence passes the buck without adding human intelligence to the decision.",
+          "CORRECT - override the AI, isolate the endpoint, and verify the indicators.",
+          "WRONG - delaying verification to a quarterly audit gives the malware time to execute and spread."
+        ],
+        "cognitive_level": 5,
+        "difficulty": 4,
+        "coverage_tag": "T1055",
+        "rotation_bucket": "soc_workflow",
+        "last_validated": "2026-12-05"
+      }
     }
-  )
-],
+  ],
     21: [
   q(
     'A Windhoek-based bank runs a flat VPN that allows any authenticated laptop to reach sensitive SCADA jump hosts directly. The CISO asks what the first architectural change should be. What is the most defensible response?',
@@ -2299,59 +2314,330 @@ const TIER_A_QUESTIONS = {
   )
 ],
     46: [
-        q(
-            "An unapproved full-subnet SYN scan originates from a marketing employee laptop at 03:00. What is the appropriate SOC framing?",
-            [
-                "Assume it is always a benign automated Windows background update process",
-                "Treat as active reconnaissance tradecraft and precursor activity until proven authorized",
-                "Ignore night-shift network scans entirely as standard background noise",
-                "Permanently ban all ICMP network traffic across the enterprise without analysis"
-            ],
-            1,
-            "Port scanning and discovery tradecraft represent standard adversary precursor activity requiring validation against change logs.",
-            "nmap",
-            40,
-            {
-                distractor_rationale: [
-                    "WRONG — assuming scans are benign Windows updates misses potential insider recon or host compromise.",
-                    "CORRECT — treating unapproved scans as precursor activity ensures prompt investigation.",
-                    "WRONG — ignoring night scans allows attackers to complete reconnaissance unchecked.",
-                    "WRONG — blocking all ICMP breaks legitimate network diagnostics and monitoring."
-                ],
-                cognitive_level: 3,
-                difficulty: 3,
-                coverage_tag: "T1046",
-                rotation_bucket: "nmap",
-                last_validated: "2026-11-12"
-            }
-        ),
-        q(
-            "Which discovery finding represents the most urgent requirement for a ticket assigned with an explicit owner and strict SLA?",
-            [
-                "A closed port 9 responding on a standard local networked office printer",
-                "Unexpected RDP and SMB service exposure on a crown-jewel subnet facing the internet",
-                "A corporate workstation responding normally to standard network ping packets",
-                "An observed Internet Protocol packet Time-To-Live value measuring exactly 64"
-            ],
-            1,
-            "Exposing sensitive administrative services like RDP and SMB directly to the internet on critical assets creates immediate risk.",
-            "nmap",
-            35,
-            {
-                distractor_rationale: [
-                    "WRONG — closed ports on peripheral devices present no exposure risk.",
-                    "CORRECT — internet-exposed administrative services on crown-jewel subnets demand urgent remediation.",
-                    "WRONG — responding to ping packets is standard network behavior.",
-                    "WRONG — packet TTL values are standard diagnostic metrics."
-                ],
-                cognitive_level: 2,
-                difficulty: 2,
-                coverage_tag: "T1190",
-                rotation_bucket: "nmap",
-                last_validated: "2026-11-12"
-            }
-        )
+  q(
+    'A SOC analyst sees a series of TCP SYN packets from one external IP to ports 21, 22, 23, 25, 80, 443, and 3389 on a public-facing web server, each followed by an RST from the server. What is the most defensible interpretation?',
+    [
+      'A legitimate port scanner is inventorying the environment for a compliance audit',
+      'A TCP SYN scan is probing for open services; the server responded RST to closed ports',
+      'The packets are a network performance test from the ISP to measure latency',
+      'A misconfigured application is retrying connections to multiple internal services'
     ],
+    1,
+    'SYN to multiple ports followed by RST is the classic TCP SYN scan pattern (nmap -sS). The RST responses confirm the ports are closed and the scanner is enumerating. This is reconnaissance, not a legitimate audit unless there is an authorized scan on file.',
+    'scan_recognition',
+    45,
+    {
+      distractor_rationale: [
+        'WRONG - a compliance audit scan would be authorized and would not typically hit 3389 from an external IP.',
+        'CORRECT - SYN followed by RST across multiple ports is the TCP SYN scan signature.',
+        'WRONG - ISP performance tests do not probe 21/22/23/3389 sequentially.',
+        'WRONG - application retries would not be sequential across unrelated ports.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'scan_recognition',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A Windhoek bank runs an internet-facing application server with RDP (3389), SSH (22), and a database port (5432) all reachable from the internet. What is the most defensible first remediation?',
+    [
+      'Add a WAF rule to block RDP and SSH exploit attempts at the application layer',
+      'Restrict RDP, SSH, and the database port to a VPN or bastion host only, and close them from the public internet',
+      'Enable fail2ban to block IPs after failed RDP and SSH login attempts',
+      'Require strong passwords and MFA on the RDP, SSH, and database services'
+    ],
+    1,
+    'The exposure is the vulnerability. RDP, SSH, and database ports should never be internet-reachable unless absolutely necessary, and then only through a bastion or VPN. WAF, fail2ban, and MFA help but do not remove the exposure.',
+    'exposure_defense',
+    45,
+    {
+      distractor_rationale: [
+        'WRONG - a WAF does not address RDP or SSH; those are not HTTP protocols.',
+        'CORRECT - restrict management ports to VPN or bastion and close them from the internet.',
+        'WRONG - fail2ban reduces brute force but the port remains exposed to 0-day exploits.',
+        'WRONG - MFA and strong passwords help but the exposed services remain reachable.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1133',
+      rotation_bucket: 'exposure_defense',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A Johannesburg insurer sees UDP packets from an external host to ports 137, 138, 139, and 161 on multiple internal hosts. What is the most likely reconnaissance technique?',
+    [
+      'A UDP scan targeting NetBIOS and SNMP services that are often misconfigured or unauthenticated',
+      'A legitimate backup job from a remote office checking for available file shares',
+      'A DDoS amplification attack leveraging the UDP protocol for bandwidth consumption',
+      'A network performance test probing for jitter and packet loss across the subnet'
+    ],
+    0,
+    'UDP 137/138/139 (NetBIOS) and 161 (SNMP) are the classic UDP reconnaissance targets. Many SNMP services use default community strings and NetBIOS exposes host information. The pattern is enumeration, not backup or DDoS.',
+    'scan_recognition',
+    40,
+    {
+      distractor_rationale: [
+        'CORRECT - UDP 137/138/139/161 is the NetBIOS and SNMP reconnaissance pattern.',
+        'WRONG - backup jobs use specific known ports, not sequential UDP 137-161.',
+        'WRONG - DDoS amplification uses specific reflection patterns, not sequential probing.',
+        'WRONG - performance tests do not target NetBIOS or SNMP ports.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'scan_recognition',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'An IDS alerts on 5,000 scan packets from one IP in 10 minutes. The source is an internal workstation. What is the most defensible first action?',
+    [
+      'Isolate the workstation, preserve the scan logs, and verify with the user whether a scan was authorized',
+      'Block the source IP at the firewall and wait for the user to report a problem',
+      'Add the source IP to a permanent blocklist and notify the user manager',
+      'Raise the IDS threshold to filter out future scans from internal sources'
+    ],
+    0,
+    'An internal workstation running a scan is either an authorized assessment or a compromised host. Isolate, preserve logs, and verify with the user. Blocking without verification loses the chance to distinguish the two cases.',
+    'detection',
+    45,
+    {
+      distractor_rationale: [
+        'CORRECT - isolate, preserve logs, verify authorization; the internal scan is either authorized or a compromise.',
+        'WRONG - blocking without verification loses the chance to distinguish authorized from malicious.',
+        'WRONG - notifying the manager before verification creates a political incident that may be unfounded.',
+        'WRONG - raising thresholds hides the signal and future scans go unnoticed.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'detection',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A Namibian SME wants to reduce its scanning exposure but has no dedicated security team. What is the most defensible set of free or low-cost actions?',
+    [
+      'Close unused ports on internet-facing systems, restrict management ports to specific source IPs, and log firewall denies',
+      'Deploy a commercial anti-scan appliance with automated blocking and threat intelligence feeds',
+      'Require all employees to use a VPN for any internet access, including browsing and email',
+      'Disable ICMP and all non-HTTP traffic at the firewall to hide the network from scanners'
+    ],
+    0,
+    'Closing unused ports, restricting management access to specific source IPs, and logging denies are free and reduce the scan surface. The appliance is expensive; VPN-for-all is disruptive; disabling ICMP and non-HTTP breaks legitimate services.',
+    'exposure_defense',
+    45,
+    {
+      distractor_rationale: [
+        'CORRECT - close unused ports, restrict management access, log denies; all free and effective.',
+        'WRONG - commercial appliance is one option but not a first low-cost move.',
+        'WRONG - VPN-for-all is disruptive and does not reduce the exposed ports.',
+        'WRONG - disabling ICMP and non-HTTP breaks legitimate protocols and does not reduce port exposure.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'exposure_defense',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A SOC analyst sees a scan that completed (open ports found), followed 20 minutes later by a login attempt on the discovered SSH port with default credentials. What is the most defensible response?',
+    [
+      'Treat as active exploitation: block the source IP, preserve the logs, and check for successful authentication',
+      'Wait for the login attempt to fail before taking any action, since a failed login is not an incident',
+      'Add the source IP to a threat feed and monitor for other scans but do not block',
+      'Restart the SSH service with a new configuration to invalidate the attacker attempt'
+    ],
+    0,
+    'Scan followed by exploitation is the attack progression. Block the source, preserve the logs, and check whether the attempt succeeded. Waiting, monitoring, or restarting services are each wrong.',
+    'incident_response',
+    45,
+    {
+      distractor_rationale: [
+        'CORRECT - block the source, preserve logs, check for successful authentication.',
+        'WRONG - waiting for the login to fail gives the attacker time to succeed with another attempt.',
+        'WRONG - monitoring without blocking leaves the source free to continue exploitation.',
+        'WRONG - restarting services disrupts legitimate access and does not contain the source.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1110',
+      rotation_bucket: 'incident_response',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A firewall log shows sequential connection attempts from one source to TCP ports 20, 21, 22, 23, 25, 53, 80, 110, 143, 443, 465, 587, 993, 995, 3306, 3389, 5432, 5900, 8080. What is the most defensible interpretation?',
+    [
+      'A legitimate web crawler indexing the site across standard HTTP and HTTPS ports',
+      'A full TCP connect scan attempting every common service port in sequence',
+      'A DDoS attack attempting to exhaust firewall connection tracking resources',
+      'A misconfigured monitoring tool checking standard service availability'
+    ],
+    1,
+    'Sequential connection to a curated list of common service ports is the TCP connect scan signature (nmap -sT). The list — mail, database, RDP, VNC — is the standard nmap services list.',
+    'scan_recognition',
+    45,
+    {
+      distractor_rationale: [
+        'WRONG - a web crawler uses HTTP and HTTPS, not 3306/5432/5900.',
+        'CORRECT - sequential connection to common service ports is the TCP connect scan pattern.',
+        'WRONG - DDoS does not target a curated service list sequentially.',
+        'WRONG - monitoring tools use specific ports for specific services, not a curated list of common service ports.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'scan_recognition',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A Windhoek SMEs internet-facing router has its management interface (port 8080) exposed. The IT manager says "it is behind a password, so it is fine." What is the most defensible response?',
+    [
+      'Confirm that the router is patched and add MFA to the management interface login',
+      'Restrict the management interface to specific source IPs or move it to an internal-only VLAN',
+      'Add the router to the vulnerability scanner inventory and schedule quarterly scans',
+      'Monitor the management interface for failed login attempts and alert on patterns'
+    ],
+    1,
+    'The management interface should not be internet-exposed at all. Restricting to specific source IPs or moving it to an internal-only VLAN removes the exposure. Password, MFA, scanning, and monitoring help but do not remove the reachable surface.',
+    'exposure_defense',
+    45,
+    {
+      distractor_rationale: [
+        'WRONG - patching and MFA help but the interface remains exposed.',
+        'CORRECT - restrict the interface to specific sources or internal-only VLAN; the exposure is removed.',
+        'WRONG - scanning identifies the exposure but does not remove it.',
+        'WRONG - monitoring detects exploitation after the fact; the exposure remains.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1133',
+      rotation_bucket: 'exposure_defense',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A SOC analyst wants to reduce false positives on port scan alerts. The current rule alerts on any source hitting 10 or more ports in 60 seconds. What is the most defensible improvement?',
+    [
+      'Increase the threshold to 100 ports in 60 seconds to reduce the noise',
+      'Add correlation with connection outcomes (RST vs. open) and exclude known vulnerability scanners',
+      'Disable the rule and rely on exploitation alerts instead of scan alerts',
+      'Alert only on scans that target ports 22, 3389, and 445 since other ports are less interesting'
+    ],
+    1,
+    'The threshold alone is noisy because legitimate scanners and monitoring tools hit many ports. Correlating with connection outcomes (RST = closed port scan, open = possible legitimate) and excluding authorized scanners reduces noise without hiding real scans.',
+    'detection',
+    45,
+    {
+      distractor_rationale: [
+        'WRONG - raising the threshold lets real scans through while still catching only the noisiest.',
+        'CORRECT - correlation with outcomes and scanner exclusion improves signal without losing detection.',
+        'WRONG - disabling the rule hides all scans, authorized or malicious.',
+        'WRONG - restricting to a few ports ignores scans on other services, which are still reconnaissance.'
+      ],
+      cognitive_level: 5,
+      difficulty: 4,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'detection',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A ransomware incident is traced to initial access via an SSH server that had default credentials. The vulnerability scan from three weeks earlier had flagged "SSH exposed with weak configuration" but the finding was marked "accepted risk." What is the most defensible post-incident action?',
+    [
+      'Review the risk acceptance process and require compensating controls for any future accepted SSH exposure',
+      'Terminate the IT staff member who signed off on the risk acceptance and document the change',
+      'Retroactively change the finding to "critical" and re-run the scan to update the vulnerability records',
+      'Accept the incident as a one-off and focus on improving the incident response playbook'
+    ],
+    0,
+    'The finding was correct; the process failed. Review the risk acceptance process and require compensating controls for accepted SSH exposure. Firing staff, retroactive reclassification, or accepting the incident misses the systemic failure.',
+    'incident_response',
+    45,
+    {
+      distractor_rationale: [
+        'CORRECT - review the acceptance process and require compensating controls for SSH exposure.',
+        'WRONG - termination does not fix the process failure and may be scapegoating.',
+        'WRONG - retroactive reclassification does not change the outcome or prevent recurrence.',
+        'WRONG - accepting the incident as a one-off ignores the systemic process failure.'
+      ],
+      cognitive_level: 5,
+      difficulty: 4,
+      coverage_tag: 'T1190',
+      rotation_bucket: 'incident_response',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A Namibian bank wants to run an authorized external port scan of its own public IP range. What is the most defensible preparation before the scan runs?',
+    [
+      'Notify the ISP that a scan is authorized, document the scope and timeframe, and have a named responder available',
+      'Run the scan without notifying anyone to test the SOC detection capability without bias',
+      'Notify only the CISO and restrict scan logs to the security team to prevent leaks',
+      'Wait for the quarterly vulnerability scan cycle and add the external IPs to that scan'
+    ],
+    0,
+    'Authorized scans require ISP notification (the ISP may block the traffic or treat it as a threat), documented scope/timeframe, and an available responder if the scan triggers a real alert. Silent scans create confusion and may be blocked.',
+    'detection',
+    45,
+    {
+      distractor_rationale: [
+        'CORRECT - ISP notification, documented scope, named responder; all required before a scan runs.',
+        'WRONG - silent scans may be blocked by the ISP or trigger false escalation.',
+        'WRONG - restricting logs and excluding the ISP creates operational risk.',
+        'WRONG - waiting for the quarterly cycle delays the specific test.'
+      ],
+      cognitive_level: 4,
+      difficulty: 3,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'detection',
+      last_validated: '2026-11-21'
+    }
+  ),
+
+  q(
+    'A SOC analyst notices a scan that is unusually slow — one port every 5 minutes for 6 hours across the entire /16 range. Standard IDS rules require 10 ports in 60 seconds to alert. What is the most defensible interpretation?',
+    [
+      'The scan is slow enough to evade the current IDS threshold — a slow scan is still reconnaissance',
+      'The scan is legitimate because it is too slow to be automated; only automated scans matter',
+      'The scan is a false positive because no attacker would scan that slowly',
+      'The scan is a DDoS attempt that the IDS should alert on regardless of speed'
+    ],
+    0,
+    'Slow scans are a deliberate evasion technique. The rate is designed to stay below detection thresholds while still enumerating the environment. The IDS threshold must be correlated with other signals (unique destinations, port diversity over long windows) to catch slow scans.',
+    'detection',
+    45,
+    {
+      distractor_rationale: [
+        'CORRECT - slow scans are evasion; the rate is designed to stay below thresholds.',
+        'WRONG - slow scans are common and often automated to evade detection.',
+        'WRONG - the point of the slow rate is to look like legitimate traffic.',
+        'WRONG - slow scan is not DDoS; it is reconnaissance.'
+      ],
+      cognitive_level: 5,
+      difficulty: 5,
+      coverage_tag: 'T1046',
+      rotation_bucket: 'detection',
+      last_validated: '2026-11-21'
+    }
+  )
+],
     51: [
   q(
     'A Windhoek-based bank uses the same Domain Admin account for both server administration and daily email on a helpdesk laptop. A penetration test extracts the DA hash from the laptop within 20 minutes of getting local admin. What is the most defensible architectural fix?',
