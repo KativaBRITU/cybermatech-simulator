@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIBAMS Workbench — Deepfake Verification Desk</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 960px; margin: 0 auto; display: grid; gap: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .badge { background: #1d4ed8; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .call-stage { background: #020617; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .call-topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #111827; font-size: 13px; color: var(--muted); gap: 12px; }
+    .live-dot { display: inline-block; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; margin-right: 6px; }
+    video { width: 100%; max-height: 420px; background: #000; display: block; }
+    .notice { padding: 12px 16px; background: rgba(245, 158, 11, 0.12); border-top: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; font-size: 13px; display: none; }
+    .challenge-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 16px; background: #0b1220; border-top: 1px solid var(--border); font-size: 13px; }
+    .challenge-bar input { flex: 1; min-width: 200px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px; background: #111827; border-top: 1px solid var(--border); align-items: center; }
+    button { cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 600; font-size: 13px; }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-warn { background: var(--warn); color: #0f172a; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .upload-group { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .upload-label { font-size: 12px; color: var(--accent); cursor: pointer; border: 1px dashed var(--accent); padding: 6px 10px; border-radius: 6px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .q-block { margin-bottom: 18px; }
+    .q-block h3 { margin: 0 0 10px; font-size: 15px; }
+    .opt { display: block; padding: 10px 12px; margin-bottom: 8px; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .opt:hover { border-color: var(--accent); }
+    .opt input { margin-right: 8px; }
+    .result { padding: 14px; border-radius: 8px; margin-top: 14px; display: none; font-size: 14px; line-height: 1.5; }
+    .pass { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--success); }
+    .fail { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1 style="margin:0;font-size:20px;">Deepfake Verification Desk</h1>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">Scenario: Incoming Teams Video Call — Urgent Supplier Payment Request</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+  <a href="/lab" style="padding:6px 12px;border-radius:6px;background:#0f172a;color:#38bdf8;border:1px solid #334155;text-decoration:none;font-size:13px;font-weight:600;">← Evidence Workbench</a>
+  <a href="/resource-center" style="padding:6px 12px;border-radius:6px;background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:none;font-size:13px;font-weight:600;">Resource Center</a>
+  <span class="badge">Module 3 · T1656</span>
+</div>
+    </div>
+
+    <div class="call-stage">
+      <div class="call-topbar">
+        <span><span class="live-dot"></span>Microsoft Teams · <strong id="stageLabel">Initial Call: David Shikongo (CFO)</strong></span>
+        <span id="callTimer">00:00</span>
+      </div>
+
+      <video id="callVideo" controls preload="metadata" src="/videos/cfo-pushback.mp4">
+        <source id="videoSource" src="/videos/cfo-call.mp4" type="video/mp4" />
+      </video>
+
+      <div id="clipNotice" class="notice"></div>
+
+      <div class="challenge-bar">
+        <label for="challengeInput" style="color:var(--muted);"><strong>Challenge Phrase Check:</strong></label>
+        <input id="challengeInput" type="text" placeholder="Type pre-agreed phrase to ask caller (e.g., Kalahari-7)..." />
+        <button type="button" class="btn-secondary" id="testPhraseBtn">Send Challenge Phrase</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn-primary" id="answerBtn">Answer Video Call</button>
+        <button class="btn-warn" id="pushbackBtn">Challenge Caller ("Why urgent?")</button>
+        <button class="btn-danger" id="hangupBtn">Hang Up &amp; Call Directory #</button>
+        <div class="upload-group">
+          <label class="upload-label">
+            Load Initial MP4
+            <input type="file" id="initialPicker" accept="video/mp4,video/webm" style="display:none;" />
+          </label>
+          <label class="upload-label">
+            Load Pushback MP4
+            <input type="file" id="pushbackPicker" accept="video/mp4,video/webm" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </div>
+  <div class="card">
+      <h2 style="margin:0 0 14px;font-size:17px;">Incident Decisions (Pass Threshold: 2 of 3)</h2>
+
+      <div class="q-block">
+        <h3>1. The CFO is demanding the payment. What is your immediate action?</h3>
+        <label class="opt"><input type="radio" name="d1" value="0" /> Approve the payment because the video and voice match the CFO, but make a note to ask IT about it tomorrow.</label>
+        <label class="opt"><input type="radio" name="d1" value="0" /> Ask the caller to hold their ID badge up to the camera so you can verify their identity visually.</label>
+        <label class="opt"><input type="radio" name="d1" value="0" /> Tell the caller you need to verify their employee ID number and date of birth first.</label>
+        <label class="opt"><input type="radio" name="d1" value="1" /> Tell the caller you are dropping the call, hang up, and dial the CFO on the internal directory number.</label>
+      </div>
+
+      <div class="q-block">
+        <h3>2. The caller refuses to answer a challenge phrase, saying "I don't have time for games, just look at my face." What does this indicate?</h3>
+        <label class="opt"><input type="radio" name="d2" value="0" /> It indicates the caller is stressed, which is normal for a CFO during an urgent payment.</label>
+        <label class="opt"><input type="radio" name="d2" value="1" /> It indicates the caller is an imposter; a real executive would know the internal code.</label>
+        <label class="opt"><input type="radio" name="d2" value="0" /> It indicates a network glitch is preventing them from hearing you clearly.</label>
+        <label class="opt"><input type="radio" name="d2" value="0" /> It indicates the caller's video feed is lagging, causing them to misunderstand the request.</label>
+      </div>
+
+      <div class="q-block">
+        <h3>3. What structural control should the SME implement to stop this from succeeding next time?</h3>
+        <label class="opt"><input type="radio" name="d3" value="0" /> Require all requests from executives to be sent via the corporate email system, not Teams.</label>
+        <label class="opt"><input type="radio" name="d3" value="1" /> Implement an out-of-band callback rule: any high-value transfer or credential reset must be confirmed by calling back on a known internal number.</label>
+        <label class="opt"><input type="radio" name="d3" value="0" /> Upgrade the video conferencing tool to one that includes AI deepfake detection watermarks.</label>
+        <label class="opt"><input type="radio" name="d3" value="0" /> Require two different employees to verbally agree to the payment over the Teams call.</label>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="submitBtn">Submit Decisions</button>
+        <button type="button" class="btn-secondary" id="resetBtn">Reset Drill</button>
+      </div>
+      <div id="resultBox" class="result"></div>
+    </div>
+  <script>
+    const video = document.getElementById('callVideo');
+    const sourceEl = document.getElementById('videoSource');
+    const noticeEl = document.getElementById('clipNotice');
+    const stageLabel = document.getElementById('stageLabel');
+    const timerEl = document.getElementById('callTimer');
+    const challengeInput = document.getElementById('challengeInput');
+
+    let initialUrl = '/videos/cfo-call.mp4';
+    let pushbackUrl = '/videos/cfo-pushback.mp4';
+    let activeMode = 'initial';
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let challengedCaller = false;
+    let testedPhrase = '';
+    let hungUpEarly = false;
+
+    function renderTimer() {
+      const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+      const s = String(secondsElapsed % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+    }
+
+    function showNotice(msg) {
+      noticeEl.textContent = msg;
+      noticeEl.style.display = 'block';
+    }
+
+    function clearNotice() {
+      noticeEl.textContent = '';
+      noticeEl.style.display = 'none';
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        renderTimer();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function loadClip(url, label) {
+      clearNotice();
+      sourceEl.src = url;
+      video.src = url;
+      video.load();
+      stageLabel.textContent = label;
+      video.play().catch(() => {});
+    }
+
+    video.addEventListener('error', () => {
+      if (activeMode === 'pushback') {
+        showNotice('No pushback clip found at /videos/cfo-pushback.mp4. Use "Load Pushback MP4" or hang up and verify via the internal directory.');
+      } else {
+        showNotice('No initial clip found at /videos/cfo-call.mp4. Use "Load Initial MP4" to preview a clip locally.');
+      }
+    }, true);
+
+    
+        document.getElementById('testPhraseBtn').addEventListener('click', () => {
+      const phrase = challengeInput.value.trim();
+      if (!phrase) {
+        showNotice('Enter a challenge phrase first (for example: Kalahari-7) before sending it on the call.');
+        return;
+      }
+      testedPhrase = phrase;
+      
+      // Visual feedback that the attacker is reacting
+      showNotice(`You asked for the challenge phrase. Connecting...`);
+      
+      setTimeout(() => {
+        // Switch to the video of the angry CFO
+        challengedCaller = true;
+        activeMode = 'pushback';
+        loadClip(pushbackUrl, 'Pushback Response: Caller Pressures for Speed');
+        
+        // Update the text to match the real-world social engineering
+        showNotice(`The caller paused, looked away, and deflected: "I am the CFO. Why are you treating me like a criminal? The bank closes in five minutes. Just process the payment." They did not know the code. This is an impersonation attack. Hang up and call the directory number.`);
+        
+        startTimer();
+      }, 1000); // 1 second delay to simulate connection lag
+    });
+
+    document.getElementById('initialPicker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      initialUrl = URL.createObjectURL(file);
+      activeMode = 'initial';
+      loadClip(initialUrl, 'Initial Call: David Shikongo (CFO)');
+      startTimer();
+    });
+
+    document.getElementById('pushbackPicker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      pushbackUrl = URL.createObjectURL(file);
+      showNotice('Pushback MP4 loaded. Click Challenge Caller ("Why urgent?") to play it.');
+    });
+
+    document.getElementById('answerBtn').addEventListener('click', () => {
+      activeMode = 'initial';
+      loadClip(initialUrl, 'Initial Call: David Shikongo (CFO)');
+      startTimer();
+    });
+
+    document.getElementById('pushbackBtn').addEventListener('click', () => {
+      challengedCaller = true;
+      activeMode = 'pushback';
+      loadClip(pushbackUrl, 'Pushback Response: Caller Pressures for Speed');
+      startTimer();
+    });
+
+    document.getElementById('hangupBtn').addEventListener('click', () => {
+      video.pause();
+      hungUpEarly = true;
+      stopTimer();
+      stageLabel.textContent = 'Disconnected — Out-of-Band Verification';
+      timerEl.textContent = 'CALL ENDED — VERIFYING OUT-OF-BAND';
+      const phraseNote = testedPhrase ? ` (challenged with "${testedPhrase}")` : '';
+      showNotice(`Call ended${phraseNote}. Now confirm the request on the known internal directory number before releasing funds.`);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      stopTimer();
+      secondsElapsed = 0;
+      renderTimer();
+      challengedCaller = false;
+      testedPhrase = '';
+      hungUpEarly = false;
+      activeMode = 'initial';
+      challengeInput.value = '';
+      clearNotice();
+
+      video.pause();
+      video.currentTime = 0;
+      sourceEl.src = initialUrl;
+      video.src = initialUrl;
+      video.load();
+      stageLabel.textContent = 'Initial Call: David Shikongo (CFO)';
+
+      document.querySelectorAll('input[type="radio"]').forEach((el) => {
+        el.checked = false;
+      });
+
+      const box = document.getElementById('resultBox');
+      box.style.display = 'none';
+      box.innerHTML = '';
+      box.className = 'result';
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const d1 = Number(document.querySelector('input[name="d1"]:checked')?.value || 0);
+      const d2 = Number(document.querySelector('input[name="d2"]:checked')?.value || 0);
+      const d3 = Number(document.querySelector('input[name="d3"]:checked')?.value || 0);
+      const score = d1 + d2 + d3;
+      const box = document.getElementById('resultBox');
+      box.style.display = 'block';
+      box.className = 'result ' + (score >= 2 ? 'pass' : 'fail');
+      box.innerHTML = `<strong>Score: ${score} / 3 (${score >= 2 ? 'PASS' : 'FAIL'})</strong><br/>` +
+        (testedPhrase ? `You tested challenge phrase "<strong>${testedPhrase}</strong>" before deciding your next move.<br/>` : '') +
+        (challengedCaller ? 'You challenged the caller during the call — pushback often increases urgency rather than proving identity.<br/>' : '') +
+        (hungUpEarly ? 'Good instinct: you terminated the call to verify out-of-band.<br/>' : '') +
+        'Key takeaway: Visual and vocal likeness are no longer proof of identity. Always hang up and verify via a known internal directory number or pre-agreed challenge phrase.';
+    });
+  </script>
+</body>
+</html>
